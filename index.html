@@ -4,124 +4,356 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>БАНАНА ПРЕМИЯ 2026</title>
+<title>BANANAS FLOOD AWARDS</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
---blue:#426184;--gold:#d7b46b;--gold-dark:#ad8747;
---cream:#fff8eb;--border:#e5cb9a;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-body{
-min-height:100vh;padding:22px 12px 40px;
-font-family:Georgia,"Times New Roman",serif;color:var(--blue);
-background:linear-gradient(rgba(205,220,239,.35),rgba(205,220,239,.48)),url("background.webp") center top/cover fixed;
-background-color:#cbd9ed;
+
+:root {
+  --blue: #587696;
+  --blue-light: #dceafb;
+  --gold: #e5cf98;
+  --gold-dark: #c5a96c;
+  --cream: #fffdf8;
+  --border: #cbdced;
 }
-.wrapper{max-width:650px;width:100%;margin:auto}
-.header{
-text-align:center;padding:25px 12px 20px;margin-bottom:22px;
-background:linear-gradient(180deg,#fff9e9,#f7e7c9);
-border:4px double var(--gold);border-radius:65px 65px 35px 35px;
-box-shadow:0 5px 0 #b89a65,0 8px 25px #536c8a35;
+
+body {
+  min-height: 100vh;
+  padding: 22px 12px 40px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--blue);
+  background:
+    radial-gradient(ellipse at 15% 15%, #ffffff 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 25%, #dceaff 0%, transparent 35%),
+    radial-gradient(ellipse at 50% 80%, #fff8e9 0%, transparent 40%),
+    linear-gradient(145deg, #dce9f8, #f8fbff 48%, #dce9f8);
+  background-attachment: fixed;
+  overflow-x: hidden;
 }
-.crown{font-size:36px;line-height:1;margin-bottom:7px;color:#d0a74e}
-.header h1{font-size:clamp(26px,6vw,39px);font-weight:900;color:#355476;letter-spacing:1px;text-shadow:0 1px #fff}
-.header .decoration{margin-top:8px;color:#c7a86c;font-size:20px;letter-spacing:5px}
-.nomination{
-position:relative;background:linear-gradient(145deg,#fffdf7,#f9efdf);
-border:3px double var(--gold);border-radius:27px;padding:17px 13px 19px;
-margin-bottom:15px;box-shadow:0 4px 0 #c5a36b,0 7px 17px rgba(48,68,99,.13);
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .8;
+  background:
+    radial-gradient(circle at 8% 12%, transparent 18px, #ffffffc9 19px, #d9eaff99 22px, transparent 26px),
+    radial-gradient(circle at 88% 10%, transparent 34px, #ffffffd9 35px, #d8eaffaa 39px, transparent 44px),
+    radial-gradient(circle at 93% 48%, transparent 23px, #ffffffcc 24px, #d9eaff99 28px, transparent 32px),
+    radial-gradient(circle at 10% 70%, transparent 30px, #ffffffcc 31px, #d9eaff99 35px, transparent 40px),
+    radial-gradient(circle at 72% 88%, transparent 17px, #ffffffd9 18px, #d9eaffaa 22px, transparent 26px),
+    radial-gradient(circle at 48% 35%, transparent 12px, #ffffffbb 13px, #d9eaff88 16px, transparent 19px);
+  animation: bubbles 10s ease-in-out infinite alternate;
 }
-.nomination::before{
-content:"";position:absolute;inset:5px;border:1px solid #ead8b7;
-border-radius:21px;pointer-events:none;
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .25;
+  background:
+    radial-gradient(ellipse at 0% 100%, #fff2ce 0%, transparent 28%),
+    radial-gradient(ellipse at 100% 0%, #fff4d8 0%, transparent 25%);
 }
-.nomination-title{
-position:relative;text-align:center;color:#385879;
-font-size:clamp(18px,4vw,23px);font-weight:900;
-margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid #dfc58e;
+
+@keyframes bubbles {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-18px);
+  }
 }
-.nomination-title::before{content:"🍌";font-size:17px;margin-right:7px}
-.candidates{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:relative}
-.candidate{
-font-family:inherit;border:1.5px solid #b7c8df;
-background:linear-gradient(180deg,#f6f9ff,#dce7f5);
-color:#314e70;border-radius:30px;padding:8px 15px;
-font-size:15px;font-weight:700;box-shadow:0 2px 4px #647b9820;
-cursor:pointer;transition:.18s;
+
+.wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  width: 100%;
+  margin: auto;
 }
-.candidate:hover:not(:disabled){background:#e3edfa;border-color:#849fbe;transform:translateY(-2px)}
-.candidate.selected{
-background:linear-gradient(180deg,#fff2bd,#f3d982);
-border:2px solid #d2a84e;color:#75541d;box-shadow:0 2px 6px #b58d4530;
+
+.header {
+  text-align: center;
+  padding: 28px 12px 23px;
+  margin-bottom: 22px;
+  background: linear-gradient(145deg, #ffffffed, #eaf3ffed, #fff9e9ed);
+  border: 3px double #d7e5f5;
+  border-radius: 65px 65px 35px 35px;
+  box-shadow:
+    0 6px 0 #c6d6e8,
+    0 10px 28px #536c8a30,
+    inset 0 0 20px #ffffff;
 }
-.candidate.voted{
-background:linear-gradient(180deg,#e5f1d6,#cfe4b7);
-border:2px solid #a1bc7d;color:#456536;cursor:default;opacity:1;
+
+.crown {
+  font-size: 36px;
+  line-height: 1;
+  margin-bottom: 9px;
+  color: #d5b875;
+  text-shadow: 0 2px 5px #e9d8ad;
 }
-.candidate:disabled{cursor:not-allowed;opacity:.48}
-.candidate.voted:disabled{opacity:1}
-.vote-button{
-display:block;margin:17px auto 0;padding:11px 29px;
-border:3px double #b78b3f;border-radius:35px;
-background:linear-gradient(180deg,#ffedb2,#f4d276);
-color:#5d451d;font-family:inherit;font-size:17px;font-weight:900;
-cursor:pointer;box-shadow:0 4px 0 #c29b50,0 5px 10px #9b7c4130;
-transition:.15s;
+
+.header h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(29px, 7vw, 45px);
+  font-weight: 700;
+  color: #526e91;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px #ffffff;
 }
-.vote-button:hover:not(:disabled){background:linear-gradient(180deg,#fff3c9,#f8df96);transform:translateY(-2px)}
-.vote-button:disabled{display:none}
-.vote-message{text-align:center;font-size:14px;font-weight:bold;color:#66834c;margin-top:12px}
-.footer{
-text-align:center;margin-top:20px;padding:13px;border:3px double var(--gold);
-border-radius:30px;background:linear-gradient(180deg,#fff9ed,#f5e7d2);
-color:#4a6382;font-weight:bold;font-size:15px;box-shadow:0 4px 0 #c3a26d;
+
+.header .decoration {
+  margin-top: 10px;
+  color: #c6ad7c;
+  font-size: 20px;
+  letter-spacing: 5px;
 }
-.footer span{margin:0 7px}
-.deadline{
-text-align:center;margin-bottom:18px;padding:15px;
-border:3px double var(--gold);border-radius:25px;
-background:linear-gradient(180deg,#fff9ed,#f5e7d2);
-font-weight:bold;line-height:1.6;
+
+.nomination {
+  position: relative;
+  background: linear-gradient(145deg, #ffffffed, #f0f6ffed, #fffdf7ed);
+  border: 2px solid #d0e0f1;
+  border-radius: 25px;
+  padding: 18px 13px 20px;
+  margin-bottom: 16px;
+  box-shadow:
+    0 5px 0 #c4d5e8,
+    0 8px 20px rgba(48, 68, 99, .12),
+    inset 0 0 16px #ffffff;
 }
-.deadline small{display:block;font-weight:normal;font-size:13px}
-#loading{text-align:center;padding:25px}
-.error{color:#9a3939}
-.closed{color:#9a3939}
-@media(max-width:500px){
-body{padding:13px 8px 30px;background-attachment:scroll}
-.header{padding:20px 8px;border-radius:40px 40px 25px 25px}
-.nomination{padding:15px 9px;border-radius:23px}
-.candidate{font-size:14px;padding:8px 12px}
-.nomination-title{font-size:19px}
+
+.nomination::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #eadbb9;
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.nomination-title {
+  position: relative;
+  text-align: center;
+  color: #526e91;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(21px, 5vw, 27px);
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e5d6b5;
+}
+
+.nomination-title::before {
+  content: "✧";
+  color: #d2b778;
+  font-size: 17px;
+  margin-right: 8px;
+}
+
+.candidates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+}
+
+.candidate {
+  font-family: inherit;
+  border: 1.5px solid #c1d3e8;
+  background: linear-gradient(145deg, #f9fcff, #e2edfa);
+  color: #405e80;
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 3px 7px #647b9820;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.candidate:hover:not(:disabled) {
+  background: linear-gradient(145deg, #ffffff, #e5f0ff);
+  border-color: #91aac9;
+  transform: translateY(-2px);
+}
+
+.candidate.selected {
+  background: linear-gradient(145deg, #fff8e5, #f5e5bb);
+  border: 2px solid #d8bd7d;
+  color: #80652f;
+  box-shadow: 0 3px 9px #b58d4530;
+}
+
+.candidate.voted {
+  background: linear-gradient(145deg, #e8f2e0, #d5e7c7);
+  border: 2px solid #a9c292;
+  color: #456536;
+  cursor: default;
+  opacity: 1;
+}
+
+.candidate:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.candidate.voted:disabled {
+  opacity: 1;
+}
+
+.vote-button {
+  display: block;
+  margin: 18px auto 0;
+  padding: 12px 30px;
+  border: 2px solid #ffffff;
+  border-radius: 35px;
+  background: linear-gradient(145deg, #a9c5e4, #dce9f8, #f0dfb6);
+  color: #496789;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow:
+    0 4px 0 #c6b17e,
+    0 6px 13px #9babc030,
+    inset 0 1px 5px #ffffff;
+  transition: .2s;
+}
+
+.vote-button:hover:not(:disabled) {
+  background: linear-gradient(145deg, #c0d8f1, #ffffff, #f8eacb);
+  transform: translateY(-2px);
+}
+
+.vote-button:disabled {
+  display: none;
+}
+
+.vote-message {
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #66834c;
+  margin-top: 12px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  padding: 14px;
+  border: 2px double #d8c28e;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #ffffffed, #edf4fc, #fff8e8);
+  color: #58718f;
+  font-weight: bold;
+  font-size: 15px;
+  box-shadow: 0 4px 0 #c9b786;
+}
+
+.footer span {
+  margin: 0 7px;
+  color: #d0b779;
+}
+
+.deadline {
+  text-align: center;
+  margin-bottom: 18px;
+  padding: 15px;
+  border: 2px double #d8c28e;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #ffffffed, #edf4fc, #fff8e8);
+  font-weight: bold;
+  line-height: 1.6;
+  box-shadow: 0 4px 12px #9bb5d222;
+}
+
+.deadline small {
+  display: block;
+  font-weight: normal;
+  font-size: 13px;
+}
+
+#loading {
+  text-align: center;
+  padding: 25px;
+}
+
+.error {
+  color: #9a3939;
+}
+
+.closed {
+  color: #9a3939;
+}
+
+@media(max-width: 500px) {
+  body {
+    padding: 13px 8px 30px;
+    background-attachment: scroll;
+  }
+
+  .header {
+    padding: 22px 8px;
+    border-radius: 42px 42px 25px 25px;
+  }
+
+  .nomination {
+    padding: 15px 9px;
+    border-radius: 23px;
+  }
+
+  .candidate {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .nomination-title {
+    font-size: 22px;
+  }
 }
 </style>
 </head>
 
 <body>
 <div class="wrapper">
+
 <header class="header">
-<div class="crown">♕</div>
-<h1>🍌 БАНАНА ПРЕМИЯ 🍌</h1>
-<div class="decoration">────── ✧ ──────</div>
+  <div class="crown">♕</div>
+  <h1>BANANAS FLOOD AWARDS</h1>
+  <div class="decoration">────── ✧ ──────</div>
 </header>
 
 <div class="deadline" id="deadline">
-Голосование открыто до 31 декабря 2026 года, 22:00 по Москве
-<small>После окончания голосования результаты будут опубликованы.</small>
+  BANANAS FLOOD запускает свою премию лучших! <small>отдавайте свой голос тому, кого вы считаете достойным той или иной номинации. результаты голосования будут здесь 31.12 в 22:00 по мск!</small> учитывайте то, что голосовать можно всего один раз и свой выбор не получится изменить, желаем всем удачи!
 </div>
 
 <main id="app">
-<div id="loading">Загружаем номинации…</div>
+  <div id="loading">Загружаем номинации…</div>
 </main>
 
 <footer class="footer">
-<span>🍌</span>
-Один голос на каждую номинацию
-<span>🍌</span>
+  <span>✧</span>
+  Один голос на каждую номинацию
+  <span>✧</span>
 </footer>
+
 </div>
 
 <script>
@@ -140,186 +372,225 @@ let sb;
 let votes = {};
 let selections = {};
 
-function isClosed(){
-    return Date.now() >= DEADLINE.getTime();
+const nominationOrder = [
+  "БАНАНА КИНГ",
+  "БАНАНА КВИН",
+  "АДМИН ГОДА",
+  "МЕМ ГОДА",
+  "КОМФОРТИК ГОДА",
+  "ЗЛЮКА ГОДА",
+  "АССОЦИАТОР ГОДА",
+  "БРАК ГОДА",
+  "АКТИВ ГОДА"
+];
+
+function isClosed() {
+  return Date.now() >= DEADLINE.getTime();
 }
 
-function updateDeadline(){
-    if(isClosed()){
-        deadlineBox.innerHTML =
-        '<span class="closed">Голосование завершено</span>' +
-        '<small>Спасибо всем участникам! Результаты будут опубликованы.</small>';
+function updateDeadline() {
+  if (isClosed()) {
+    deadlineBox.innerHTML =
+      '<span class="closed">Голосование завершено</span>' +
+      '<small>Спасибо всем участникам! Результаты будут опубликованы.</small>';
+  }
+}
+
+async function start() {
+
+  if (SUPABASE_URL.includes("ВСТАВЬТЕ") ||
+      SUPABASE_KEY.includes("ВСТАВЬ") ||
+      SUPABASE_KEY.includes("ВСТАВЬТЕ")) {
+    app.innerHTML =
+      '<div class="nomination error">Не подключена база Supabase. Проверь публичный ключ.</div>';
+    return;
+  }
+
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  try {
+    let {data: {session}, error} = await sb.auth.getSession();
+    if (error) throw error;
+
+    if (!session) {
+      const result = await sb.auth.signInAnonymously();
+      if (result.error) throw result.error;
+      session = result.data.session;
     }
-}
 
-async function start(){
+    const userId = session.user.id;
 
-    if(SUPABASE_URL.includes("ВСТАВЬТЕ") ||
-       SUPABASE_KEY.includes("ВСТАВЬТЕ")){
-        app.innerHTML = '<div class="nomination error">Не подключена база Supabase. Нужно вставить Project URL и публичный ключ в начало скрипта.</div>';
-        return;
-    }
+    const [nominationsResult, candidatesResult, votesResult] =
+      await Promise.all([
+        sb.from("nominations").select("id,title").order("id"),
+        sb.from("candidates").select("id,name,nomination_id").order("id"),
+        sb.from("votes").select("nomination_id,candidate_id").eq("user_id", userId)
+      ]);
 
-    sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-app.innerHTML = "ПОДКЛЮЧЕНИЕ SUPABASE ЗАПУСТИЛОСЬ";
-    try{
-        let {data:{session},error} = await sb.auth.getSession();
-        if(error) throw error;
+    if (nominationsResult.error) throw nominationsResult.error;
+    if (candidatesResult.error) throw candidatesResult.error;
+    if (votesResult.error) throw votesResult.error;
 
-        if(!session){
-            const result = await sb.auth.signInAnonymously();
-            if(result.error) throw result.error;
-            session = result.data.session;
-        }
+    nominationsResult.data.forEach(nom => {
+      const saved = votesResult.data.find(
+        vote => String(vote.nomination_id) === String(nom.id)
+      );
 
-        const userId = session.user.id;
-
-        const [nominationsResult,candidatesResult,votesResult] =
-        await Promise.all([
-            sb.from("nominations").select("id,title").order("id"),
-            sb.from("candidates").select("id,name,nomination_id").order("id"),
-            sb.from("votes").select("nomination_id,candidate_id").eq("user_id",userId)
-        ]);
-
-        if(nominationsResult.error) throw nominationsResult.error;
-        if(candidatesResult.error) throw candidatesResult.error;
-        if(votesResult.error) throw votesResult.error;
-
-        nominationsResult.data.forEach(nom => {
-            const saved = votesResult.data.find(
-                vote => String(vote.nomination_id) === String(nom.id)
-            );
-            if(saved){
-                const candidate = candidatesResult.data.find(
-                    c => String(c.id) === String(saved.candidate_id)
-                );
-                if(candidate) votes[nom.id] = candidate.name;
-            }
-        });
-
-        render(nominationsResult.data,candidatesResult.data);
-
-    }catch(error){
-        app.innerHTML =
-        '<div class="nomination error">Не удалось загрузить голосование.<br><br>' +
-        escapeHtml(error.message || String(error)) +
-        '</div>';
-    }
-}
-
-function escapeHtml(value){
-    return String(value).replace(/[&<>"']/g, ch => ({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    }[ch]));
-}
-
-function render(nominations,candidatesList){
-
-    app.innerHTML = "";
-    updateDeadline();
-
-    nominations.forEach(nom => {
-
-        const block = document.createElement("section");
-        block.className = "nomination";
-
-        const title = document.createElement("div");
-        title.className = "nomination-title";
-        title.textContent = nom.title;
-
-        const candidates = document.createElement("div");
-        candidates.className = "candidates";
-
-        const alreadyVoted = votes[nom.id];
-        const selected = selections[nom.id];
-        const closed = isClosed();
-
-        const list = candidatesList.filter(
-            c => String(c.nomination_id) === String(nom.id)
+      if (saved) {
+        const candidate = candidatesResult.data.find(
+          c => String(c.id) === String(saved.candidate_id)
         );
 
-        list.forEach(candidate => {
+        if (candidate) votes[nom.id] = candidate.name;
+      }
+    });
 
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "candidate";
-            btn.textContent = candidate.name;
+    render(nominationsResult.data, candidatesResult.data);
 
-            if(alreadyVoted){
-                btn.disabled = true;
-                if(alreadyVoted === candidate.name){
-                    btn.classList.add("voted");
-                }
-            }else if(closed){
-                btn.disabled = true;
-            }else{
-                if(selected === candidate.name){
-                    btn.classList.add("selected");
-                }
+  } catch (error) {
+    app.innerHTML =
+      '<div class="nomination error">Не удалось загрузить голосование.<br><br>' +
+      escapeHtml(error.message || String(error)) +
+      '</div>';
+  }
+}
 
-                btn.addEventListener("click",() => {
-                    if(votes[nom.id] || isClosed()) return;
-                    selections[nom.id] = candidate.name;
-                    render(nominations,candidatesList);
-                });
-            }
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
 
-            candidates.appendChild(btn);
+function render(nominations, candidatesList) {
+
+  app.innerHTML = "";
+  updateDeadline();
+
+  const sortedNominations = [...nominations].sort((a, b) => {
+    const aIndex = nominationOrder.indexOf(a.title);
+    const bIndex = nominationOrder.indexOf(b.title);
+
+    if (aIndex === -1 && bIndex === -1) return 0;
+    if (aIndex === -1) return 1;
+    if (bIndex === -1) return -1;
+
+    return aIndex - bIndex;
+  });
+
+  sortedNominations.forEach(nom => {
+
+    const block = document.createElement("section");
+    block.className = "nomination";
+
+    const title = document.createElement("div");
+    title.className = "nomination-title";
+    title.textContent = nom.title;
+
+    const candidates = document.createElement("div");
+    candidates.className = "candidates";
+
+    const alreadyVoted = votes[nom.id];
+    const selected = selections[nom.id];
+    const closed = isClosed();
+
+    const list = candidatesList.filter(
+      c => String(c.nomination_id) === String(nom.id)
+    );
+
+    list.forEach(candidate => {
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "candidate";
+      btn.textContent = candidate.name;
+
+      if (alreadyVoted) {
+        btn.disabled = true;
+
+        if (alreadyVoted === candidate.name) {
+          btn.classList.add("voted");
+        }
+
+      } else if (closed) {
+        btn.disabled = true;
+
+      } else {
+        if (selected === candidate.name) {
+          btn.classList.add("selected");
+        }
+
+        btn.addEventListener("click", () => {
+          if (votes[nom.id] || isClosed()) return;
+
+          selections[nom.id] = candidate.name;
+          render(nominations, candidatesList);
+        });
+      }
+
+      candidates.appendChild(btn);
+    });
+
+    block.appendChild(title);
+    block.appendChild(candidates);
+
+    if (!alreadyVoted && !closed) {
+
+      const voteButton = document.createElement("button");
+      voteButton.type = "button";
+      voteButton.className = "vote-button";
+      voteButton.textContent = "Проголосовать";
+      voteButton.disabled = !selected;
+
+      voteButton.addEventListener("click", async () => {
+
+        if (votes[nom.id] || !selections[nom.id] || isClosed()) return;
+
+        voteButton.disabled = true;
+        voteButton.textContent = "Отправляем…";
+
+        const {error} = await sb.rpc("cast_vote", {
+          p_nomination_title: nom.title,
+          p_candidate_name: selections[nom.id]
         });
 
-        block.appendChild(title);
-        block.appendChild(candidates);
+        if (error) {
+          message.textContent =
+            "Не удалось принять голос: " + error.message;
 
-        if(!alreadyVoted && !closed){
+          voteButton.disabled = false;
+          voteButton.textContent = "Проголосовать";
 
-            const voteButton = document.createElement("button");
-            voteButton.type = "button";
-            voteButton.className = "vote-button";
-            voteButton.textContent = "🍌 Проголосовать 🍌";
-            voteButton.disabled = !selected;
-
-            voteButton.addEventListener("click",async() => {
-
-                if(votes[nom.id] || !selections[nom.id] || isClosed()) return;
-
-                voteButton.disabled = true;
-                voteButton.textContent = "Отправляем…";
-
-                const {error} = await sb.rpc("cast_vote",{
-                    p_nomination_title: nom.title,
-                    p_candidate_name: selections[nom.id]
-                });
-
-                if(error){
-                    message.textContent =
-                    "Не удалось принять голос: " + error.message;
-                    voteButton.disabled = false;
-                    voteButton.textContent = "🍌 Проголосовать 🍌";
-                }else{
-                    votes[nom.id] = selections[nom.id];
-                    delete selections[nom.id];
-                    render(nominations,candidatesList);
-                }
-            });
-
-            block.appendChild(voteButton);
+        } else {
+          votes[nom.id] = selections[nom.id];
+          delete selections[nom.id];
+          render(nominations, candidatesList);
         }
+      });
 
-        const message = document.createElement("div");
-        message.className = "vote-message";
+      block.appendChild(voteButton);
+    }
 
-        if(alreadyVoted){
-            message.textContent = "✓ Ваш голос: " + alreadyVoted;
-        }else if(closed){
-            message.className = "vote-message closed";
-            message.textContent = "Голосование завершено.";
-        }else if(selected){
-            message.textContent = "Вы выбрали: " + selected;
-        }
+    const message = document.createElement("div");
+    message.className = "vote-message";
 
-        block.appendChild(message);
-        app.appendChild(block);
-    });
+    if (alreadyVoted) {
+      message.textContent = "✓ Ваш голос: " + alreadyVoted;
+
+    } else if (closed) {
+      message.className = "vote-message closed";
+      message.textContent = "Голосование завершено.";
+
+    } else if (selected) {
+      message.textContent = "Вы выбрали: " + selected;
+    }
+
+    block.appendChild(message);
+    app.appendChild(block);
+  });
 }
 
 updateDeadline();
