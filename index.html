@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>БАНАНА ПРЕМИЯ 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--blue:#426184;--gold:#d7b46b;--gold-dark:#ad8747;
+--cream:#fff8eb;--border:#e5cb9a;
+}
+body{
+min-height:100vh;padding:22px 12px 40px;
+font-family:Georgia,"Times New Roman",serif;color:var(--blue);
+background:linear-gradient(rgba(205,220,239,.35),rgba(205,220,239,.48)),url("background.webp") center top/cover fixed;
+background-color:#cbd9ed;
+}
+.wrapper{max-width:650px;width:100%;margin:auto}
+.header{
+text-align:center;padding:25px 12px 20px;margin-bottom:22px;
+background:linear-gradient(180deg,#fff9e9,#f7e7c9);
+border:4px double var(--gold);border-radius:65px 65px 35px 35px;
+box-shadow:0 5px 0 #b89a65,0 8px 25px #536c8a35;
+}
+.crown{font-size:36px;line-height:1;margin-bottom:7px;color:#d0a74e}
+.header h1{font-size:clamp(26px,6vw,39px);font-weight:900;color:#355476;letter-spacing:1px;text-shadow:0 1px #fff}
+.header .decoration{margin-top:8px;color:#c7a86c;font-size:20px;letter-spacing:5px}
+.nomination{
+position:relative;background:linear-gradient(145deg,#fffdf7,#f9efdf);
+border:3px double var(--gold);border-radius:27px;padding:17px 13px 19px;
+margin-bottom:15px;box-shadow:0 4px 0 #c5a36b,0 7px 17px rgba(48,68,99,.13);
+}
+.nomination::before{
+content:"";position:absolute;inset:5px;border:1px solid #ead8b7;
+border-radius:21px;pointer-events:none;
+}
+.nomination-title{
+position:relative;text-align:center;color:#385879;
+font-size:clamp(18px,4vw,23px);font-weight:900;
+margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid #dfc58e;
+}
+.nomination-title::before{content:"🍌";font-size:17px;margin-right:7px}
+.candidates{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:relative}
+.candidate{
+font-family:inherit;border:1.5px solid #b7c8df;
+background:linear-gradient(180deg,#f6f9ff,#dce7f5);
+color:#314e70;border-radius:30px;padding:8px 15px;
+font-size:15px;font-weight:700;box-shadow:0 2px 4px #647b9820;
+cursor:pointer;transition:.18s;
+}
+.candidate:hover:not(:disabled){background:#e3edfa;border-color:#849fbe;transform:translateY(-2px)}
+.candidate.selected{
+background:linear-gradient(180deg,#fff2bd,#f3d982);
+border:2px solid #d2a84e;color:#75541d;box-shadow:0 2px 6px #b58d4530;
+}
+.candidate.voted{
+background:linear-gradient(180deg,#e5f1d6,#cfe4b7);
+border:2px solid #a1bc7d;color:#456536;cursor:default;opacity:1;
+}
+.candidate:disabled{cursor:not-allowed;opacity:.48}
+.candidate.voted:disabled{opacity:1}
+.vote-button{
+display:block;margin:17px auto 0;padding:11px 29px;
+border:3px double #b78b3f;border-radius:35px;
+background:linear-gradient(180deg,#ffedb2,#f4d276);
+color:#5d451d;font-family:inherit;font-size:17px;font-weight:900;
+cursor:pointer;box-shadow:0 4px 0 #c29b50,0 5px 10px #9b7c4130;
+transition:.15s;
+}
+.vote-button:hover:not(:disabled){background:linear-gradient(180deg,#fff3c9,#f8df96);transform:translateY(-2px)}
+.vote-button:disabled{display:none}
+.vote-message{text-align:center;font-size:14px;font-weight:bold;color:#66834c;margin-top:12px}
+.footer{
+text-align:center;margin-top:20px;padding:13px;border:3px double var(--gold);
+border-radius:30px;background:linear-gradient(180deg,#fff9ed,#f5e7d2);
+color:#4a6382;font-weight:bold;font-size:15px;box-shadow:0 4px 0 #c3a26d;
+}
+.footer span{margin:0 7px}
+.deadline{
+text-align:center;margin-bottom:18px;padding:15px;
+border:3px double var(--gold);border-radius:25px;
+background:linear-gradient(180deg,#fff9ed,#f5e7d2);
+font-weight:bold;line-height:1.6;
+}
+.deadline small{display:block;font-weight:normal;font-size:13px}
+#loading{text-align:center;padding:25px}
+.error{color:#9a3939}
+.closed{color:#9a3939}
+@media(max-width:500px){
+body{padding:13px 8px 30px;background-attachment:scroll}
+.header{padding:20px 8px;border-radius:40px 40px 25px 25px}
+.nomination{padding:15px 9px;border-radius:23px}
+.candidate{font-size:14px;padding:8px 12px}
+.nomination-title{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+<header class="header">
+<div class="crown">♕</div>
+<h1>🍌 БАНАНА ПРЕМИЯ 🍌</h1>
+<div class="decoration">────── ✧ ──────</div>
+</header>
+
+<div class="deadline" id="deadline">
+Голосование открыто до 31 декабря 2026 года, 22:00 по Москве
+<small>После окончания голосования результаты будут опубликованы.</small>
+</div>
+
+<main id="app">
+<div id="loading">Загружаем номинации…</div>
+</main>
+
+<footer class="footer">
+<span>🍌</span>
+Один голос на каждую номинацию
+<span>🍌</span>
+</footer>
+</div>
+
+<script>
+(() => {
+
+const SUPABASE_URL = "https://dwqosqqbxqstrgrqsttk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_6KjQMh9uJ1YWNqSPDWvT-Q_Dn2vlbk8";
+
+// 22:00 по Москве = 19:00 UTC
+const DEADLINE = new Date("2026-12-31T19:00:00Z");
+
+const app = document.getElementById("app");
+const deadlineBox = document.getElementById("deadline");
+
+let sb;
+let votes = {};
+let selections = {};
+
+function isClosed(){
+    return Date.now() >= DEADLINE.getTime();
+}
+
+function updateDeadline(){
+    if(isClosed()){
+        deadlineBox.innerHTML =
+        '<span class="closed">Голосование завершено</span>' +
+        '<small>Спасибо всем участникам! Результаты будут опубликованы.</small>';
+    }
+}
+
+async function start(){
+
+    if(SUPABASE_URL.includes("ВСТАВЬТЕ") ||
+       SUPABASE_KEY.includes("ВСТАВЬТЕ")){
+        app.innerHTML = '<div class="nomination error">Не подключена база Supabase. Нужно вставить Project URL и публичный ключ в начало скрипта.</div>';
+        return;
+    }
+
+    sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+app.innerHTML = "ПОДКЛЮЧЕНИЕ SUPABASE ЗАПУСТИЛОСЬ";
+    try{
+        let {data:{session},error} = await sb.auth.getSession();
+        if(error) throw error;
+
+        if(!session){
+            const result = await sb.auth.signInAnonymously();
+            if(result.error) throw result.error;
+            session = result.data.session;
+        }
+
+        const userId = session.user.id;
+
+        const [nominationsResult,candidatesResult,votesResult] =
+        await Promise.all([
+            sb.from("nominations").select("id,title").order("id"),
+            sb.from("candidates").select("id,name,nomination_id").order("id"),
+            sb.from("votes").select("nomination_id,candidate_id").eq("user_id",userId)
+        ]);
+
+        if(nominationsResult.error) throw nominationsResult.error;
+        if(candidatesResult.error) throw candidatesResult.error;
+        if(votesResult.error) throw votesResult.error;
+
+        nominationsResult.data.forEach(nom => {
+            const saved = votesResult.data.find(
+                vote => String(vote.nomination_id) === String(nom.id)
+            );
+            if(saved){
+                const candidate = candidatesResult.data.find(
+                    c => String(c.id) === String(saved.candidate_id)
+                );
+                if(candidate) votes[nom.id] = candidate.name;
+            }
+        });
+
+        render(nominationsResult.data,candidatesResult.data);
+
+    }catch(error){
+        app.innerHTML =
+        '<div class="nomination error">Не удалось загрузить голосование.<br><br>' +
+        escapeHtml(error.message || String(error)) +
+        '</div>';
+    }
+}
+
+function escapeHtml(value){
+    return String(value).replace(/[&<>"']/g, ch => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[ch]));
+}
+
+function render(nominations,candidatesList){
+
+    app.innerHTML = "";
+    updateDeadline();
+
+    nominations.forEach(nom => {
+
+        const block = document.createElement("section");
+        block.className = "nomination";
+
+        const title = document.createElement("div");
+        title.className = "nomination-title";
+        title.textContent = nom.title;
+
+        const candidates = document.createElement("div");
+        candidates.className = "candidates";
+
+        const alreadyVoted = votes[nom.id];
+        const selected = selections[nom.id];
+        const closed = isClosed();
+
+        const list = candidatesList.filter(
+            c => String(c.nomination_id) === String(nom.id)
+        );
+
+        list.forEach(candidate => {
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "candidate";
+            btn.textContent = candidate.name;
+
+            if(alreadyVoted){
+                btn.disabled = true;
+                if(alreadyVoted === candidate.name){
+                    btn.classList.add("voted");
+                }
+            }else if(closed){
+                btn.disabled = true;
+            }else{
+                if(selected === candidate.name){
+                    btn.classList.add("selected");
+                }
+
+                btn.addEventListener("click",() => {
+                    if(votes[nom.id] || isClosed()) return;
+                    selections[nom.id] = candidate.name;
+                    render(nominations,candidatesList);
+                });
+            }
+
+            candidates.appendChild(btn);
+        });
+
+        block.appendChild(title);
+        block.appendChild(candidates);
+
+        if(!alreadyVoted && !closed){
+
+            const voteButton = document.createElement("button");
+            voteButton.type = "button";
+            voteButton.className = "vote-button";
+            voteButton.textContent = "🍌 Проголосовать 🍌";
+            voteButton.disabled = !selected;
+
+            voteButton.addEventListener("click",async() => {
+
+                if(votes[nom.id] || !selections[nom.id] || isClosed()) return;
+
+                voteButton.disabled = true;
+                voteButton.textContent = "Отправляем…";
+
+                const {error} = await sb.rpc("cast_vote",{
+                    p_nomination_title: nom.title,
+                    p_candidate_name: selections[nom.id]
+                });
+
+                if(error){
+                    message.textContent =
+                    "Не удалось принять голос: " + error.message;
+                    voteButton.disabled = false;
+                    voteButton.textContent = "🍌 Проголосовать 🍌";
+                }else{
+                    votes[nom.id] = selections[nom.id];
+                    delete selections[nom.id];
+                    render(nominations,candidatesList);
+                }
+            });
+
+            block.appendChild(voteButton);
+        }
+
+        const message = document.createElement("div");
+        message.className = "vote-message";
+
+        if(alreadyVoted){
+            message.textContent = "✓ Ваш голос: " + alreadyVoted;
+        }else if(closed){
+            message.className = "vote-message closed";
+            message.textContent = "Голосование завершено.";
+        }else if(selected){
+            message.textContent = "Вы выбрали: " + selected;
+        }
+
+        block.appendChild(message);
+        app.appendChild(block);
+    });
+}
+
+updateDeadline();
+start();
+
+})();
+</script>
+</body>
+</html>
