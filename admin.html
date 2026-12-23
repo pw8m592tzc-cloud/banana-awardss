@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админ — Банана премия 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #9bdcf2;
+  color: #49351d;
+  font-family: Arial, sans-serif;
+}
+main {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #fff0c9;
+  border: 5px double #d5a33e;
+  border-radius: 22px;
+}
+h1 { text-align: center; }
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border-radius: 10px;
+  font-size: 16px;
+}
+input { border: 1px solid #b98c36; }
+button {
+  border: 2px solid #b98c36;
+  background: #f5cf72;
+  color: #49351d;
+  font-weight: bold;
+}
+button:disabled { opacity: .5; }
+.card {
+  margin: 14px 0;
+  padding: 15px;
+  background: #fff9e9;
+  border: 2px solid #d5a33e;
+  border-radius: 13px;
+}
+.bar {
+  height: 13px;
+  background: #e4d8bd;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.fill {
+  height: 100%;
+  background: #54b9df;
+}
+.small { font-size: 13px; opacity: .75; }
+#dashboard { display:none; }
+</style>
+</head>
+<body>
+<main>
+<h1>👑 БАНАНА ПРЕМИЯ</h1>
+<h2>Административная панель</h2>
+
+<section id="login">
+  <p>Вход администратора</p>
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Пароль">
+  <button id="loginBtn" onclick="login()">Войти</button>
+  <p id="loginStatus"></p>
+</section>
+
+<section id="dashboard">
+  <h2>📊 Голоса в реальном времени</h2>
+  <div class="card">
+    <b>Участников:</b> <span id="participants">—</span>
+  </div>
+  <div class="card">
+    <b>Всего голосов:</b> <span id="totalVotes">—</span>
+  </div>
+  <button onclick="loadResults()">Обновить результаты</button>
+  <button onclick="logout()">Выйти</button>
+  <p class="small">Результаты доступны только авторизованному администратору.</p>
+  <div id="results"></div>
+  <p id="status"></p>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://dwqosqqbxqstrgrqsttk.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_6KjQMh9uJ1YWNqSPDWvT-Q_Dn2vlbk8";
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const status = document.getElementById("loginStatus");
+  status.textContent = "Входим...";
+
+  const { error } = await sb.auth.signInWithPassword({email, password});
+
+  if (error) {
+    status.textContent = "Ошибка входа: " + error.message;
+    return;
+  }
+
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  loadResults();
+}
+
+async function loadResults() {
+  const status = document.getElementById("status");
+  status.textContent = "Загружаем...";
+  const {data, error} = await sb.rpc("admin_dashboard");
+
+  if (error) {
+    status.textContent = "Ошибка: " + error.message;
+    return;
+  }
+
+  document.getElementById("participants").textContent = data.participants ?? 0;
+  document.getElementById("totalVotes").textContent = data.votes ?? 0;
+
+  const container = document.getElementById("results");
+  container.innerHTML = "";
+
+  (data.results || []).forEach(nomination => {
+    const candidates = nomination.candidates || [];
+    const max = Math.max(1, ...candidates.map(c => Number(c.votes || 0)));
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = nomination.nomination;
+    card.appendChild(heading);
+
+    candidates.forEach(candidate => {
+      const line = document.createElement("div");
+      const label = document.createElement("p");
+      label.textContent = candidate.name + " — " + candidate.votes + " голосов";
+
+      const bar = document.createElement("div");
+      bar.className = "bar";
+
+      const fill = document.createElement("div");
+      fill.className = "fill";
+      fill.style.width = (Number(candidate.votes || 0) / max * 100) + "%";
+
+      bar.appendChild(fill);
+      line.appendChild(label);
+      line.appendChild(bar);
+      card.appendChild(line);
+    });
+
+    container.appendChild(card);
+  });
+
+  status.textContent = "Обновлено: " + new Date().toLocaleTimeString("ru-RU");
+}
+
+async function logout() {
+  await sb.auth.signOut();
+  location.reload();
+}
+
+sb.auth.getSession().then(({data}) => {
+  if (data.session) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    loadResults();
+  }
+});
+</script>
+</body>
+</html>
