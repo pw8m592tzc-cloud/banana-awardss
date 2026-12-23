@@ -161,7 +161,7 @@ async function start(){
     }
 
     sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
+app.innerHTML = "ПОДКЛЮЧЕНИЕ SUPABASE ЗАПУСТИЛОСЬ";
     try{
         let {data:{session},error} = await sb.auth.getSession();
         if(error) throw error;
