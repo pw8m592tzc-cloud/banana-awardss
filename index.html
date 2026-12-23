@@ -388,12 +388,47 @@ function isClosed() {
   return Date.now() >= DEADLINE.getTime();
 }
 
-function updateDeadline() {
-  if (isClosed()) {
-    deadlineBox.innerHTML =
-      '<span class="closed">Голосование завершено</span>' +
-      '<small>Спасибо всем участникам! Результаты будут опубликованы.</small>';
+async function updateDeadline() {
+  if (!isClosed()) return;
+
+  deadlineBox.innerHTML =
+    '<span class="closed">Голосование завершено</span>' +
+    '<small>Спасибо всем участникам!</small>';
+
+  const { data, error } = await sb.rpc("public_winners");
+
+  if (error) {
+    app.innerHTML =
+      '<div class="nomination error">Не удалось загрузить результаты.</div>';
+    return;
   }
+
+  if (!data || data.length === 0) {
+    app.innerHTML =
+      '<div class="nomination">Победители пока не определены.</div>';
+    return;
+  }
+
+  app.innerHTML = "";
+
+  data.forEach(winner => {
+    const block = document.createElement("section");
+    block.className = "nomination";
+
+    const title = document.createElement("div");
+    title.className = "nomination-title";
+    title.textContent = winner.nomination_title;
+
+    const name = document.createElement("div");
+    name.style.textAlign = "center";
+    name.style.fontSize = "20px";
+    name.style.fontWeight = "bold";
+    name.textContent = "🏆 " + winner.winner_name;
+
+    block.appendChild(title);
+    block.appendChild(name);
+    app.appendChild(block);
+  });
 }
 
 async function start() {
