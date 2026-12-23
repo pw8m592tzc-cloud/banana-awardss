@@ -127,7 +127,7 @@ body{padding:13px 8px 30px;background-attachment:scroll}
 <script>
 (() => {
 
-const SUPABASE_URL = "https://dwqosqqbxqstrgrqsttk.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://dwqosqqbxqstrgrqsttk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6KjQMh9uJ1YWNqSPDWvT-Q_Dn2vlbk8";
 
 // 22:00 по Москве = 19:00 UTC
