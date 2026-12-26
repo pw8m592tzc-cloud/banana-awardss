@@ -130,8 +130,8 @@ body{padding:13px 8px 30px;background-attachment:scroll}
 const SUPABASE_URL = "https://dwqosqqbxqstrgrqsttk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6KjQMh9uJ1YWNqSPDWvT-Q_Dn2vlbk8";
 
-// 22:00 по Москве = 19:00 UTC
-const DEADLINE = new Date("2026-12-31T19:00:00Z");
+// 18:00 по Москве = 19:00 UTC
+const DEADLINE = new Date("2026-12-30T15:00:00Z");
 
 const app = document.getElementById("app");
 const deadlineBox = document.getElementById("deadline");
