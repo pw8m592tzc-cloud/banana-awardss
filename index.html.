@@ -200,7 +200,7 @@ async function start(){
         render(nominationsResult.data,candidatesResult.data);
 
     }catch(error){
-        app.innerHTML =
+    
         '<div class="nomination error">Не удалось загрузить голосование.<br><br>' +
         escapeHtml(error.message || String(error)) +
         '</div>';
