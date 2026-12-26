@@ -201,9 +201,10 @@ try{
 
     }catch(error){
     
-        '<div class="nomination error">Не удалось загрузить голосование.<br><br>' +
-        escapeHtml(error.message || String(error)) +
-        '</div>';
+            app.innerHTML =
+    '<div class="nomination error">Не удалось загрузить голосование.<br><br>' +
+    escapeHtml(error.message || String(error)) +
+    '</div>';
     }
 }
 
