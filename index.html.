@@ -162,7 +162,7 @@ async function start(){
 
     sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-    try{
+try{
         let {data:{session},error} = await sb.auth.getSession();
         if(error) throw error;
 
